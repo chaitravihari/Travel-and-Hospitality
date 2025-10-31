@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Travel App Mockup</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #fff;
+      --accent: #e63946;
+      --muted: #71757a;
+      --shadow: 0 6px 18px rgba(50, 50, 93, 0.08);
+      --radius: 14px;
+      --gap: 18px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+      background: linear-gradient(180deg, #f7f8fb 0%, #eef2f7 100%);
+      color: #111
+    }
+
+    .app {
+      max-width: 980px;
+      margin: 24px auto;
+      background: var(--bg);
+      border-radius: 18px;
+      padding: 18px;
+      display: grid;
+      grid-template-columns: 88px 1fr;
+      gap: 18px;
+      align-items: start;
+      box-shadow: var(--shadow);
+    }
+
+    /* Left column (mini nav) */
+    .sidebar {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+      min-height: 380px;
+    }
+
+    .logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ff7b7b, #ffb0a8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+    }
+
+    .menu-btn {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .menu-btn button {
+      background: transparent;
+      border: none;
+      padding: 8px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+
+    .menu-btn button.active {
+      background: linear-gradient(90deg, #fff 0%, #f3f5f8 100%);
+      color: #111;
+      box-shadow: var(--shadow)
+    }
+
+    .sos {
+      background: #e63946;
+      color: white;
+      padding: 6px 8px;
+      border-radius: 8px;
+      font-weight: 700;
+      transform: rotate(-2deg);
+    }
+
+    .sos:hover {
+      background: #ff4d5b;
+      transform: scale(1.05) rotate(-1deg);
+    }
+
+    /* Main area with header */
+    .main {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .searchbar {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      background: var(--card);
+      padding: 10px;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      flex: 1;
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7b8cff, #aab8ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700
+    }
+
+    .content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Screen areas (one shown at a time) */
+    .screen {
+      display: none;
+      padding: 8px
+    }
+
+    .screen.active {
+      display: block
+    }
+
+    /* Login */
+    .form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px
+    }
+
+    input,
+    select,
+    textarea {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #e6e8ec;
+      font-size: 15px
+    }
+
+    .btn {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer
+    }
+
+    .ghost {
+      background: transparent;
+      border: 1px solid #ddd;
+      color: #333
+    }
+
+    /* Feed */
+    .destination-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px
+    }
+
+    .thumb {
+      height: 150px;
+      border-radius: 10px;
+      background-size: cover;
+      background-position: center
+    }
+
+    /* Lists */
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px
+    }
+
+    .list-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px dashed #eef0f3
+    }
+
+    /* Booking calendar (simple) */
+    .calendar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px
+    }
+
+    .date-row {
+      display: flex;
+      gap: 8px;
+      align-items: center
+    }
+
+    .seat-map {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px
+    }
+
+    .seat {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #e6e8ec;
+      text-align: center;
+      cursor: pointer
+    }
+
+    .seat.selected {
+      background: #e0f2ff;
+      border-color: #88c0ff
+    }
+
+    /* Payment */
+    .card-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px
+    }
+
+    /* Messages */
+    .message-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px
+    }
+
+    .message-row {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start
+    }
+
+    .message-row .avatar-sm {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #dfe6ff;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    /* Settings */
+    .settings-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px
+    }
+
+    /* small screen */
+    @media (max-width:720px) {
+      .app {
+        grid-template-columns: 1fr;
+        padding: 12px
+      }
+
+      .sidebar {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 8px
+      }
+
+      .menu-btn {
+        display: flex;
+        flex-direction: row;
+        gap: 6px
+      }
+
+      .settings-grid {
+        grid-template-columns: 1fr
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app" role="application" aria-label="Travel App Mockup">
+    <div class="sidebar" aria-hidden>
+      <div class="logo">CV</div>
+      <div class="sos" title="SOS">SOS</div>
+      <div class="menu-btn" id="nav">
+        <button data-screen="login" class="active">Login</button>
+        <button data-screen="feed">Feed</button>
+        <button data-screen="origin">Origin</button>
+        <button data-screen="dest">Destination</button>
+        <button data-screen="booking">Booking</button>
+        <button data-screen="payment">Payments</button>
+        <button data-screen="messages">Messages</button>
+        <button data-screen="settings">Settings</button>
+      </div>
+    </div>
+
+    <div class="main">
+      <div class="header">
+        <div class="searchbar">
+          <input id="globalSearch" placeholder="Search destinations, bookings..."
+            style="flex:1;border:none;outline:none;background:transparent;font-size:15px" />
+          <button class="ghost" type="button" onclick="openScreen('feed')">Search</button>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center">
+          <div class="avatar">U</div>
+        </div>
+      </div>
+
+      <div class="content">
+        <!-- LOGIN -->
+        <section id="login" class="screen active card">
+          <h3>Welcome — Chaitra Vihari Travel App</h3>
+          <p style="color:var(--muted)">Sign in to manage bookings and discover places.</p>
+          <form class="form" onsubmit="event.preventDefault(); openScreen('feed')">
+            <input id="email" type="email" placeholder="Email" required />
+            <input id="password" type="password" placeholder="Password" required />
+            <div style="display:flex;gap:8px">
+              <button class="btn">Log in</button>
+              <button class="ghost" type="button" onclick="openScreen('register')">Register</button>
+            </div>
+          </form>
+        </section>
+
+        <!--REGISTER -->
+        <section id="register" class="screen card">
+          <h3>Create Account</h3>
+          <p style="color:var(--muted)">Register to book and explore destinations.</p>
+          <form class="form" onsubmit="event.preventDefault(); alert('Registration successful!'); openScreen('login')">
+            <input type="text" placeholder="Full Name" required />
+            <input type="email" placeholder="Email" required />
+            <input type="password" placeholder="Password" required />
+            <button class="btn">Register</button>
+            <button type="button" class="ghost" onclick="openScreen('login')">Back to Login</button>
+          </form>
+        </section>
+
+
+        <!-- FEED -->
+        <section id="feed" class="screen card" aria-live="polite">
+          <h3>Feed</h3>
+          <p style="color:var(--muted)">Popular destinations & curated picks</p>
+          <div class="destination-card">
+            <div class="thumb" style="background-image:url('https://picsum.photos/800/400?image=1050')"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <strong>Beautiful Alps</strong>
+                <div style="color:var(--muted);font-size:13px">4 days • from $399</div>
+              </div>
+              <div style="display:flex;gap:8px">
+                <button class="ghost" onclick="openScreen('booking')">Book</button>
+                <button class="ghost" onclick="openScreen('dest')">View</button>
+              </div>
+            </div>
+          </div>
+
+          <h4 style="margin-top:12px">More recommendations</h4>
+          <div class="list">
+            <div class="list-item">
+              <div style="flex:1"><strong>Venice</strong>
+                <div style="color:var(--muted)">Canals & romance</div>
+              </div><button class="ghost" onclick="openScreen('booking')">Book</button>
+            </div>
+            <div class="list-item">
+              <div style="flex:1"><strong>Tokyo</strong>
+                <div style="color:var(--muted)">Culture & tech</div>
+              </div><button class="ghost" onclick="openScreen('booking')">Book</button>
+            </div>
+            <div class="list-item">
+              <div style="flex:1"><strong>New York</strong>
+                <div style="color:var(--muted)">City that never sleeps</div>
+              </div><button class="ghost" onclick="openScreen('booking')">Book</button>
+            </div>
+          </div>
+        </section>
+
+
+
+
+        <!-- ORIGIN SELECTOR -->
+        <section id="origin" class="screen card">
+          <h3>Origin</h3>
+          <p style="color:var(--muted)">Where are you leaving from?</p>
+          <div class="form">
+            <input id="originCity" placeholder="Choose origin city (e.g. Mumbai)" />
+            <input id="originDate" type="date" />
+            <div style="display:flex;gap:8px">
+              <button class="btn" onclick="alert('Origin saved')">Save</button>
+              <button class="ghost" onclick="openScreen('dest')">Next: Destination</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- DESTINATION SELECTOR -->
+        <section id="dest" class="screen card">
+          <h3>Destination</h3>
+          <p style="color:var(--muted)">Select your destination</p>
+          <div class="form">
+            <select id="destSelect">
+              <option value="alps">Alps</option>
+              <option value="venice">Venice</option>
+              <option value="tokyo">Tokyo</option>
+              <option value="nyc">New York</option>
+            </select>
+            <textarea id="notes" placeholder="Trip notes (optional)" rows="3"></textarea>
+            <div style="display:flex;gap:8px">
+              <button class="btn" onclick="openScreen('booking')">Proceed to Booking</button>
+              <button class="ghost" onclick="openScreen('feed')">Back to Feed</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- BOOKING -->
+        <section id="booking" class="screen card">
+          <h3>Booking</h3>
+          <p style="color:var(--muted)">Choose date, seats and options</p>
+
+          <div class="calendar">
+            <div class="date-row">
+              <label style="min-width:84px">Departure</label>
+              <input type="date" id="departDate" />
+            </div>
+            <div class="date-row">
+              <label style="min-width:84px">Return</label>
+              <input type="date" id="returnDate" />
+            </div>
+            <div>
+              <label>Seat map</label>
+              <div class="seat-map" id="seatMap">
+                <!-- seats generated by JS -->
+              </div>
+            </div>
+
+            <div style="display:flex;gap:10px;align-items:center">
+              <div style="flex:1">
+                <label>Passengers</label>
+                <input id="passengers" type="number" value="1" min="1" />
+              </div>
+              <div style="flex:1">
+                <label>Class</label>
+                <select id="travelClass">
+                  <option>Economy</option>
+                  <option>Premium Economy</option>
+                  <option>Business</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <button class="btn" onclick="openScreen('payment')">Continue to Payment</button>
+              <button class="ghost" onclick="openScreen('feed')">Cancel</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAYMENTS -->
+        <section id="payment" class="screen card">
+          <h3>Payment</h3>
+          <p style="color:var(--muted)">Enter payment details</p>
+          <div class="form">
+            <div class="card-inputs">
+              <input placeholder="Cardholder name" id="cardName" />
+              <input placeholder="Card number" id="cardNumber" />
+            </div>
+            <div style="display:flex;gap:8px">
+              <input placeholder="MM/YY" id="cardExp" />
+              <input placeholder="CVC" id="cardCvc" />
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;margin-top:6px">
+              <input id="saveCard" type="checkbox" /><label for="saveCard" style="color:var(--muted)">Save card for
+                later</label>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <button class="btn" onclick="confirmPayment()">Pay $399</button>
+              <button class="ghost" onclick="openScreen('booking')">Back</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- MESSAGES -->
+        <section id="messages" class="screen card">
+          <h3>Messages & Alerts</h3>
+          <p style="color:var(--muted)">Chat with support or view alerts</p>
+          <div class="message-box">
+            <div class="message-row">
+              <div class="avatar-sm">S</div>
+              <div>
+                <div style="font-weight:700">Support</div>
+                <div style="color:var(--muted)">Your flight is confirmed. Check-in opens 24 hours before departure.
+                </div>
+                <div style="font-size:12px;color:var(--muted);margin-top:4px">2 days ago</div>
+              </div>
+            </div>
+
+            <div style="margin-top:8px;display:flex;gap:8px">
+              <input id="messageInput" placeholder="Write a message..." style="flex:1" />
+              <button class="btn" onclick="sendMessage()">Send</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section id="settings" class="screen card">
+          <h3>Settings</h3>
+          <div class="settings-grid">
+            <div class="card">
+              <div style="font-weight:700">Account</div>
+              <div style="color:var(--muted);font-size:14px">Edit profile, change password</div>
+              <div style="margin-top:8px;display:flex;gap:8px">
+                <button class="ghost" onclick="alert('Change password placeholder')">Change password</button>
+                <button class="ghost" onclick="alert('Profile placeholder')">Edit Profile</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div style="font-weight:700">Preferences</div>
+              <div style="color:var(--muted);font-size:14px">Language, notifications</div>
+              <div style="margin-top:8px">
+                <label><input type="checkbox" id="notif" checked /> Email notifications</label>
+              </div>
+            </div>
+
+            <div class="card">
+              <div style="font-weight:700">Payment Methods</div>
+              <div style="color:var(--muted);font-size:14px">Saved cards & billing</div>
+              <div style="margin-top:8px">
+                <div style="display:flex;gap:8px;align-items:center">
+                  <div style="flex:1">Visa •••• 4242</div>
+                  <button class="ghost" onclick="alert('Manage card')">Manage</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div style="font-weight:700">Support</div>
+              <div style="color:var(--muted);font-size:14px">Help center & contact</div>
+              <div style="margin-top:8px">
+                <button class="btn" onclick="openMessages()">Contact Support</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // Basic navigation
+    const nav = document.getElementById('nav');
+    nav.addEventListener('click', (e) => {
+      if (e.target.tagName === 'BUTTON') {
+        [...nav.querySelectorAll('button')].forEach(b => b.classList.remove('active'));
+        e.target.classList.add('active');
+        openScreen(e.target.dataset.screen);
+      }
+    });
+
+    function openScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      const el = document.getElementById(id);
+      if (el) el.classList.add('active');
+      // highlight nav button
+      [...nav.querySelectorAll('button')].forEach(b => {
+        b.classList.toggle('active', b.dataset.screen === id);
+      });
+    }
+
+    // seats generation
+    const seatMapEl = document.getElementById('seatMap');
+    const seats = [];
+    for (let r = 0; r < 24; r++) {
+      const seat = document.createElement('div');
+      seat.className = 'seat';
+      seat.textContent = String.fromCharCode(65 + Math.floor(r / 6)) + (r % 6 + 1);
+      seat.dataset.id = seat.textContent;
+      seat.addEventListener('click', () => {
+        seat.classList.toggle('selected');
+      });
+      seatMapEl.appendChild(seat);
+      seats.push(seat);
+    }
+
+    // payment confirm
+    function confirmPayment() {
+      const name = document.getElementById('cardName').value || 'Guest';
+      alert('Payment processed for ' + name + '. Thank you!');
+      openScreen('feed');
+    }
+
+    // messages
+    function openMessages() {
+      openScreen('messages');
+    }
+    function sendMessage() {
+      const input = document.getElementById('messageInput');
+      if (!input.value.trim()) return;
+      const box = document.createElement('div');
+      box.className = 'message-row';
+      box.innerHTML = '<div class="avatar-sm">U</div><div><div style="font-weight:700">You</div><div style="color:var(--muted)">' + escapeHtml(input.value) + '</div></div>';
+      document.querySelector('#messages .message-box').insertBefore(box, document.querySelector('#messages .message-box').children[1]);
+      input.value = '';
+      setTimeout(() => alert('Support will reply shortly (mock)'), 800);
+    }
+
+    function escapeHtml(s) {
+      return s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    }
+
+    // quick keyboard nav (1..8)
+    document.addEventListener('keydown', (e) => {
+      if (e.key >= '1' && e.key <= '8') {
+        const idx = parseInt(e.key, 10) - 1;
+        const btns = [...nav.querySelectorAll('button')];
+        if (btns[idx]) btns[idx].click();
+      }
+    });
+
+    // initial seat selection example
+    seats[2].classList.add('selected');
+    seats[3].classList.add('selected');
+
+  </script>
+
+  <!-- SOS SCREEN -->
+  <section id="sos" class="screen card">
+    <h3>🚨 Emergency SOS</h3>
+    <p style="color:var(--muted)">If you're in danger or need help, press the button below to send an emergency
+      alert.</p>
+    <button class="btn" id="sendSOS">Send SOS Alert</button>
+    <p id="sosStatus" style="color:#e63946;font-weight:600;margin-top:10px;"></p>
+    <button class="ghost" onclick="openScreen('feed')">Back to Feed</button>
+  </section>
+  </div>
+  </div>
+  </div>
+
+  <script>
+    const nav1 = document.getElementById('nav');
+
+    nav.addEventListener('click', (e) => {
+      if (e.target.tagName === 'BUTTON') {
+        [...nav.querySelectorAll('button')].forEach(b => b.classList.remove('active'));
+        e.target.classList.add('active');
+        openScreen(e.target.dataset.screen);
+      }
+    });
+
+    function openScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      const el = document.getElementById(id);
+      if (el) el.classList.add('active');
+      [...nav.querySelectorAll('button')].forEach(b => {
+        b.classList.toggle('active', b.dataset.screen === id);
+      });
+    }
+
+    // Search button
+    document.getElementById('searchBtn').addEventListener('click', () => {
+      const q = document.getElementById('globalSearch').value.trim();
+      if (q) alert(`Searching for "${q}"...`);
+      openScreen('feed');
+    });
+
+    // SOS button click
+    document.getElementById('sosBtn').addEventListener('click', () => {
+      openScreen('sos');
+    });
+
+    // Send SOS
+    document.getElementById('sendSOS').addEventListener('click', () => {
+      const status = document.getElementById('sosStatus');
+      status.textContent = "🚨 SOS Alert Sent! Emergency services are being contacted...";
+      setTimeout(() => {
+        status.textContent = "✅ Help is on the way. Stay calm.";
+      }, 3000);
+    });
+  </script>
+
+</body>
+
+</html>
